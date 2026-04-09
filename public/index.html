@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcio News - Le Ultime Notizie del Calcio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>⚽ Calcio News</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#news">Notizie</a></li>
+                <li><a href="#add-news" class="btn-add">+ Aggiungi Notizia</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <h2>Benvenuto su Calcio News</h2>
+            <p>Rimani aggiornato con le ultime notizie dal mondo del calcio</p>
+        </section>
+
+        <!-- Form Aggiungi Notizia -->
+        <section class="form-section" id="add-news">
+            <h2>Pubblica una Nuova Notizia</h2>
+            <form id="newsForm" class="news-form">
+                <div class="form-group">
+                    <label for="title">Titolo</label>
+                    <input type="text" id="title" required placeholder="Es: La Juventus vince il derby della Mole">
+                </div>
+                <div class="form-group">
+                    <label for="author">Autore</label>
+                    <input type="text" id="author" required placeholder="Il tuo nome">
+                </div>
+                <div class="form-group">
+                    <label for="category">Categoria</label>
+                    <select id="category" required>
+                        <option value="">Seleziona una categoria</option>
+                        <option value="Serie A">Serie A</option>
+                        <option value="Serie B">Serie B</option>
+                        <option value="Coppa Italia">Coppa Italia</option>
+                        <option value="Champions League">Champions League</option>
+                        <option value="Nazionale">Nazionale</option>
+                        <option value="Mercato">Mercato</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="content">Contenuto</label>
+                    <textarea id="content" required placeholder="Scrivi la notizia..." rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="imageFile">Carica Immagine Copertina</label>
+                    <input type="file" id="imageFile" accept="image/*" placeholder="Scegli un'immagine">
+                    <small>Oppure</small>
+                </div>
+                <div class="form-group">
+                    <label for="imageUrl">URL Immagine (alternativa)</label>
+                    <input type="url" id="imageUrl" placeholder="https://...">
+                </div>
+                <div class="form-group image-preview-container" id="imagePreviewContainer" style="display:none; grid-column: span 2;">
+                    <label>Anteprima Immagine</label>
+                    <img id="imagePreview" src="" alt="Anteprima" style="width: 100%; height: auto; max-height: 350px; object-fit: contain; border-radius: 5px; margin-top: 10px; background-color: #f5f5f5; padding: 5px;">
+                </div>
+                <button type="submit" class="btn btn-primary">Pubblica Notizia</button>
+            </form>
+        </section>
+
+        <!-- News Feed -->
+        <section class="news-section" id="news">
+            <h2>Ultime Notizie</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tutte</button>
+                <button class="filter-btn" data-filter="Serie A">Serie A</button>
+                <button class="filter-btn" data-filter="Champions League">Champions</button>
+                <button class="filter-btn" data-filter="Mercato">Mercato</button>
+            </div>
+            <div class="news-grid" id="newsGrid">
+                <!-- Le notizie verranno caricate qui -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Dettaglio Notizia -->
+    <div id="newsModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modalImage" src="" alt="" class="modal-image">
+            <div class="modal-body">
+                <span id="modalCategory" class="news-category"></span>
+                <h2 id="modalTitle" class="modal-title"></h2>
+                <div class="modal-meta">
+                    <span id="modalAuthor"></span>
+                    <span id="modalDate"></span>
+                </div>
+                <p id="modalContent" class="modal-content-text"></p>
+                <button id="closeModalBtn" class="btn btn-primary">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Calcio News - Created with ⚽ passion</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
